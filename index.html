@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' https://*.workers.dev https://api.chess.com https://lichess.org; object-src 'none'; base-uri 'self'; form-action 'none';" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Kim Catur Studio · VIP Licensed Access Vault</title>
+    <style id="kc-gate-style">
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body.kc-locked {
+        min-height: 100dvh;
+        background: #0f0f0e;
+        background-image: radial-gradient(rgba(238,234,227,0.1) 1.5px, transparent 1.5px);
+        background-size: 20px 20px;
+        color: #fbf8f2;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      .vault-card {
+        width: 100%;
+        max-width: 520px;
+        background: #e4e1da;
+        color: #121111;
+        border: 4px solid #fbf8f2;
+        box-shadow: 16px 16px 0 #c42d28;
+        padding: 34px 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .v-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 3px solid #121111;
+        padding-bottom: 16px;
+      }
+      .v-brand { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; }
+      .v-tag { background: #c42d28; color: #fbf8f2; padding: 4px 10px; font-size: 11px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; }
+      .v-title { font-size: 28px; font-weight: 900; line-height: 1.08; text-transform: uppercase; }
+      .v-desc { font-size: 14px; line-height: 1.5; color: #2c2a28; }
+      .v-form { display: flex; flex-direction: column; gap: 12px; }
+      .v-lbl { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; }
+      .v-inp {
+        width: 100%;
+        height: 46px;
+        background: #fbf8f2;
+        border: 2px solid #121111;
+        padding: 0 14px;
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 15px;
+        font-weight: 700;
+        color: #121111;
+        outline: none;
+      }
+      .v-inp:focus { border-color: #c42d28; box-shadow: 0 0 0 3px rgba(196,45,40,0.2); }
+      .v-btn {
+        height: 48px;
+        background: #121111;
+        color: #fbf8f2;
+        border: 2px solid #121111;
+        font-size: 15px;
+        font-weight: 900;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      .v-btn:hover { background: #c42d28; border-color: #121111; }
+      .v-btn:disabled { opacity: 0.6; cursor: wait; }
+      .v-err {
+        display: none;
+        background: rgba(196,45,40,0.12);
+        border-left: 4px solid #c42d28;
+        color: #9e1c18;
+        padding: 10px 12px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .v-foot {
+        border-top: 1px solid rgba(18,17,17,0.2);
+        padding-top: 14px;
+        font-size: 12px;
+        color: #4b4843;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      #kc-vip-watermark {
+        position: fixed;
+        right: 10px;
+        bottom: 8px;
+        z-index: 9999;
+        background: rgba(18,17,17,0.88);
+        color: #fbf8f2;
+        border: 1px solid rgba(251,248,242,0.35);
+        padding: 3px 10px;
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      #kc-vip-logout {
+        background: transparent;
+        border: 0;
+        color: #e2463e;
+        font-weight: 800;
+        cursor: pointer;
+        font-size: 11px;
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body class="kc-locked">
+    <div id="kc-gate" class="vault-card">
+      <div class="v-top">
+        <div class="v-brand">
+          <svg width="28" height="28" viewBox="0 0 28 28">
+            <rect width="28" height="28" fill="#121111" />
+            <rect x="14" width="14" height="14" fill="#d9d6cf" />
+            <rect y="14" width="14" height="14" fill="#c42d28" />
+            <rect x="1" y="1" width="26" height="26" fill="none" stroke="#121111" stroke-width="2" />
+          </svg>
+          <span>Kim Catur</span>
+        </div>
+        <span class="v-tag">AES-256 Protected</span>
+      </div>
+
+      <h1 class="v-title">Single-Use VIP License Required</h1>
+      <p class="v-desc">
+        This live web studio is exclusively reserved for verified <strong>Kim Catur VIP ($79 Edition)</strong> buyers. Each unique license key is valid for <strong>1 single activation</strong> and permanently binds to your browser via non-extractable WebCrypto hardware keys.
+      </p>
+
+      <form id="v-form" class="v-form" autocomplete="off">
+        <label class="v-lbl" for="v-key">Enter Your Unique 1-Time VIP Key or Gumroad License Key</label>
+        <input
+          id="v-key"
+          class="v-inp"
+          type="password"
+          placeholder="KCVIP-XXX-XXXXXX-XXXXXX-XXXXXX"
+          spellcheck="false"
+          required
+        />
+        <div id="v-err" class="v-err" role="alert"></div>
+        <button id="v-btn" class="v-btn" type="submit">Decrypt &amp; Launch Studio →</button>
+      </form>
+
+      <div class="v-foot">
+        <span>1-Time Single-Device Bound Key</span>
+        <span>AES-256-GCM + ECDSA P-256</span>
+      </div>
+    </div>
+
+    <div id="root" style="display:none"></div>
+
+    <script>
+      (function () {
+        const SESSION_KEY = "kc-vip-vault-session-v2";
+        const IDB_NAME = "kc-passkey-vault-v1";
+        const IDB_STORE = "keys";
+        const GATEKEEPER_URL = window.KC_GATEKEEPER_URL || "https://kim-catur-studio.deepchess-review-saas.workers.dev/api/license/verify";
+        const STRICT_CLOUD_BURN = true;
+        const EXPECTED_VAULT_SHA256 = "1fafbc4a8a9c6d149c7c0aef781ea23a79e4ae1edf55ac3293b6ddc2803fb07f";
+
+        const enc = new TextEncoder();
+        const dec = new TextDecoder();
+        const b64ToBytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+        const bytesToB64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+        const hexToBytes = (hex) => {
+          const out = new Uint8Array(hex.length / 2);
+          for (let i = 0; i < out.length; i++) out[i] = parseInt(hex.substr(i * 2, 2), 16);
+          return out;
+        };
+        const bytesToHex = (buf) =>
+          Array.from(new Uint8Array(buf))
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("");
+
+        async function sha256Hex(str) {
+          return bytesToHex(await crypto.subtle.digest("SHA-256", enc.encode(str)));
+        }
+
+        // IndexedDB store for NON-EXTRACTABLE WebCrypto keys (cannot be exported even via DevTools!)
+        function openKeyDb() {
+          return new Promise((resolve, reject) => {
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+        }
+
+        async function idbGet(db, key) {
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, "readonly");
+            const r = tx.objectStore(IDB_STORE).get(key);
+            r.onsuccess = () => resolve(r.result);
+            r.onerror = () => reject(r.error);
+          });
+        }
+
+        async function idbPut(db, key, val) {
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, "readwrite");
+            tx.objectStore(IDB_STORE).put(val, key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        }
+
+        // Generates a hardware/browser-locked ECDSA P-256 keypair with extractable=FALSE
+        async function getOrCreateDeviceIdentity() {
+          const db = await openKeyDb();
+          let ident = await idbGet(db, "ecdsa-device-v1");
+          if (!ident || !ident.privateKey || !ident.publicKeyJwk) {
+            const kp = await crypto.subtle.generateKey(
+              { name: "ECDSA", namedCurve: "P-256" },
+              false,
+              ["sign", "verify"]
+            );
+            const fullJwk = await crypto.subtle.exportKey("jwk", kp.publicKey);
+            const publicKeyJwk = { crv: fullJwk.crv, kty: fullJwk.kty, x: fullJwk.x, y: fullJwk.y };
+            ident = { privateKey: kp.privateKey, publicKeyJwk };
+            await idbPut(db, "ecdsa-device-v1", ident);
+          }
+          const canonical = JSON.stringify({
+            crv: ident.publicKeyJwk.crv,
+            kty: ident.publicKeyJwk.kty,
+            x: ident.publicKeyJwk.x,
+            y: ident.publicKeyJwk.y,
+          });
+          const deviceFingerprint = await sha256Hex("kc-ecdsa-fp-v1:" + canonical);
+          const timestamp = Date.now();
+          const challenge = enc.encode("kc-device-proof-v1:" + timestamp + ":" + deviceFingerprint);
+          const sigBuf = await crypto.subtle.sign(
+            { name: "ECDSA", hash: "SHA-256" },
+            ident.privateKey,
+            challenge
+          );
+          return {
+            deviceFingerprint,
+            publicKeyJwk: ident.publicKeyJwk,
+            timestamp,
+            signatureB64: bytesToB64(sigBuf),
+          };
+        }
+
+        // Non-extractable AES-GCM wrapping key in IndexedDB so localStorage ciphertext is uncopyable across PCs
+        async function getNonExtractableSessionKey() {
+          const db = await openKeyDb();
+          let aesKey = await idbGet(db, "aes-session-wrap-v1");
+          if (!aesKey) {
+            aesKey = await crypto.subtle.generateKey(
+              { name: "AES-GCM", length: 256 },
+              false,
+              ["encrypt", "decrypt"]
+            );
+            await idbPut(db, "aes-session-wrap-v1", aesKey);
+          }
+          return aesKey;
+        }
+
+        async function deriveKek(pass, saltBytes, iterations) {
+          const keyMat = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
+          return crypto.subtle.deriveKey(
+            { name: "PBKDF2", salt: saltBytes, iterations, hash: "SHA-256" },
+            keyMat,
+            { name: "AES-GCM", length: 256 },
+            false,
+            ["decrypt", "encrypt"]
+          );
+        }
+
+        async function unwrapViaEnvelope(rawKey) {
+          if (STRICT_CLOUD_BURN) return null;
+          const norm = rawKey.trim().toUpperCase();
+          const id = (await sha256Hex("kc-vault-lookup-v1:" + norm)).slice(0, 28);
+          const envRes = await fetch("./envelopes.json", { cache: "no-store" });
+          if (!envRes.ok) return null;
+          const registry = await envRes.json();
+          const hit = (registry.envelopes || []).find((e) => e.id === id);
+          if (!hit) return null;
+          const kek = await deriveKek(norm, b64ToBytes(hit.s), registry.iterations || 210000);
+          const plain = await crypto.subtle.decrypt(
+            { name: "AES-GCM", iv: b64ToBytes(hit.i) },
+            kek,
+            b64ToBytes(hit.c)
+          );
+          return JSON.parse(dec.decode(plain));
+        }
+
+        async function callGatekeeper(payload) {
+          if (!GATEKEEPER_URL) return null;
+          const proof = await getOrCreateDeviceIdentity();
+          const res = await fetch(GATEKEEPER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...payload, ...proof }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            throw new Error(data.message || "Single-use license verification denied.");
+          }
+          return data;
+        }
+
+        async function saveBoundSession(unlocked) {
+          try {
+            if (STRICT_CLOUD_BURN && unlocked.seatId) {
+              // ZERO masterKeyHex stored on disk for ANY user (VIP, Gumroad, or Owner)!
+              localStorage.setItem(
+                SESSION_KEY,
+                JSON.stringify({
+                  mode: "cloud-ecdsa",
+                  seatId: unlocked.seatId,
+                  resumeToken: unlocked.resumeToken || "",
+                })
+              );
+              return;
+            }
+            const wrapKey = await getNonExtractableSessionKey();
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const ct = await crypto.subtle.encrypt(
+              { name: "AES-GCM", iv },
+              wrapKey,
+              enc.encode(JSON.stringify(unlocked))
+            );
+            localStorage.setItem(
+              SESSION_KEY,
+              JSON.stringify({ mode: "idb-aes", i: bytesToB64(iv), c: bytesToB64(ct) })
+            );
+          } catch {}
+        }
+
+        async function restoreBoundSession() {
+          try {
+            const raw = localStorage.getItem(SESSION_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (parsed.mode === "cloud-ecdsa" && parsed.seatId && GATEKEEPER_URL) {
+              return await callGatekeeper({
+                resumeSeatId: parsed.seatId,
+                resumeToken: parsed.resumeToken || "",
+              });
+            }
+            if (parsed.mode === "idb-aes") {
+              const wrapKey = await getNonExtractableSessionKey();
+              const pt = await crypto.subtle.decrypt(
+                { name: "AES-GCM", iv: b64ToBytes(parsed.i) },
+                wrapKey,
+                b64ToBytes(parsed.c)
+              );
+              return JSON.parse(dec.decode(pt));
+            }
+            return null;
+          } catch {
+            localStorage.removeItem(SESSION_KEY);
+            return null;
+          }
+        }
+
+        function mountForensicWatermark(label) {
+          const bar = document.createElement("div");
+          bar.id = "kc-vip-watermark";
+          const span = document.createElement("span");
+          span.textContent = "VIP LICENSE · " + label;
+          const btn = document.createElement("button");
+          btn.id = "kc-vip-logout";
+          btn.type = "button";
+          btn.textContent = "Lock";
+          btn.onclick = function () {
+            localStorage.removeItem(SESSION_KEY);
+            location.reload();
+          };
+          bar.appendChild(span);
+          bar.appendChild(btn);
+          document.body.appendChild(bar);
+
+          // Tamper guard: if someone removes the watermark element in DevTools, lock session immediately
+          const obs = new MutationObserver(() => {
+            if (!document.getElementById("kc-vip-watermark")) {
+              document.getElementById("root").innerHTML = "";
+              location.reload();
+            }
+          });
+          obs.observe(document.body, { childList: true });
+        }
+
+        async function decryptAndBootVault(unlocked) {
+          const res = await fetch("./vault.enc", { cache: "no-store" });
+          if (!res.ok) throw new Error("Encrypted vault missing.");
+          const arrBuf = await res.arrayBuffer();
+          if (EXPECTED_VAULT_SHA256) {
+            const actualHash = bytesToHex(await crypto.subtle.digest("SHA-256", arrBuf));
+            if (actualHash !== EXPECTED_VAULT_SHA256) {
+              throw new Error("Vault cryptographic integrity check failed (tampered binary).");
+            }
+          }
+          const rawBuf = new Uint8Array(arrBuf);
+          const iv = rawBuf.slice(0, 12);
+          const ciphertext = rawBuf.slice(12);
+
+          const aesKey = await crypto.subtle.importKey(
+            "raw",
+            hexToBytes(unlocked.masterKeyHex),
+            { name: "AES-GCM" },
+            false,
+            ["decrypt"]
+          );
+          const decryptedBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, aesKey, ciphertext);
+          const bundle = JSON.parse(dec.decode(decryptedBuf));
+
+          // Apply saved theme before mounting React
+          document.documentElement.dataset.theme = localStorage.getItem("kc-theme") || "light";
+          document.documentElement.lang = "en";
+
+          // Inject decrypted CSS
+          const style = document.createElement("style");
+          style.textContent = bundle.css;
+          document.head.appendChild(style);
+
+          // Switch from locked gate to live app
+          document.body.classList.remove("kc-locked");
+          const gate = document.getElementById("kc-gate");
+          if (gate) gate.remove();
+          const root = document.getElementById("root");
+          root.style.display = "";
+
+          window.__KC_LICENSE_HOLDER__ = unlocked.seatId || unlocked.buyer || "VIP";
+          mountForensicWatermark(window.__KC_LICENSE_HOLDER__);
+
+          // Execute decrypted ES module via ephemeral Blob URL
+          const blob = new Blob([bundle.js], { type: "text/javascript" });
+          const url = URL.createObjectURL(blob);
+          await import(url);
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+        }
+
+        const form = document.getElementById("v-form");
+        const inp = document.getElementById("v-key");
+        const btn = document.getElementById("v-btn");
+        const err = document.getElementById("v-err");
+
+        const showError = (msg) => {
+          err.textContent = msg;
+          err.style.display = "block";
+        };
+
+        // Attempt auto-restore on the same bound device
+        restoreBoundSession().then(async (saved) => {
+          if (!saved) return;
+          try {
+            btn.disabled = true;
+            btn.textContent = "Restoring Encrypted Session…";
+            await decryptAndBootVault(saved);
+          } catch {
+            localStorage.removeItem(SESSION_KEY);
+            btn.disabled = false;
+            btn.textContent = "Decrypt & Launch Studio →";
+          }
+        });
+
+        form.addEventListener("submit", async (ev) => {
+          ev.preventDefault();
+          err.style.display = "none";
+          btn.disabled = true;
+          btn.textContent = "Verifying Cryptographic License…";
+          try {
+            const val = inp.value.trim();
+            let unlocked = null;
+            if (GATEKEEPER_URL) {
+              unlocked = await callGatekeeper({ licenseKey: val }).catch((errObj) => {
+                if (STRICT_CLOUD_BURN) throw errObj;
+                return null;
+              });
+            }
+            if (!unlocked && !STRICT_CLOUD_BURN) {
+              unlocked = await unwrapViaEnvelope(val).catch(() => null);
+            }
+            if (!unlocked || !unlocked.masterKeyHex) {
+              throw new Error("Invalid, revoked, or already-used 1-time license key.");
+            }
+            await decryptAndBootVault(unlocked);
+            await saveBoundSession(unlocked);
+          } catch (e) {
+            showError(e.message || "Access denied.");
+            btn.disabled = false;
+            btn.textContent = "Decrypt & Launch Studio →";
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
